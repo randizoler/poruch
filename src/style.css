@@ -1,0 +1,270 @@
+:root { --dock-width: 300px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: system-ui, 'Segoe UI', sans-serif; background: #17131f; color: #f2ecf7; }
+#app { display: flex; height: calc(100vh - 42px); }
+#official { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#domainbar { display: flex; gap: 6px; align-items: center; padding: 6px 10px; background: #211a2e; font-size: 13px; }
+#domainbar button { min-height: 30px; padding: 2px 8px; }
+#domainbar button:disabled { opacity: .35; cursor: default; }
+#domain { font-weight: 600; color: #ffb3c2; white-space: nowrap; }
+.hint { color: #b8a9c9; font-size: 12px; }
+#domainhint { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button { background: #2e2440; color: #f2ecf7; border: 1px solid #4a3a66; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 13px; min-height: 36px; }
+button:hover, button:focus-visible { background: #3d2f56; outline: 2px solid #ff5c7a; outline-offset: 1px; }
+button.danger { border-color: #8a2b45; color: #ffb3c2; }
+button.danger:hover { background: #8a2b45; color: #fff; }
+#muse { flex: 1; width: 100%; }
+#loadfail { padding: 24px; }
+/* Слайсер: постійна ручка на межі панелі. Клік ховає/розгортає панель,
+   перетягування міняє ширину. Коли панель схована, слайсер лишається
+   прилиплим до правого краю вікна. */
+#dockhandle { position: relative; width: 16px; flex: 0 0 16px; cursor: col-resize; background: #2a2040; border-left: 1px solid #3a2d52; border-right: 1px solid #3a2d52; z-index: 5; touch-action: none; user-select: none; }
+#dockhandle:hover, #dockhandle.dragging { background: #3d2f56; }
+#dockslicer { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 16px; height: 72px; min-height: 72px; padding: 0; border: none; border-radius: 8px 0 0 8px; background: #4a3a66; color: #ffd3dd; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: -3px 0 10px rgba(0,0,0,.35); }
+#dockslicer:hover, #dockslicer:focus-visible { background: #ff5c7a; color: #fff; outline: none; }
+#dockhandle.collapsed { cursor: pointer; }
+#dockhandle.collapsed #dockslicer { border-radius: 8px 0 0 8px; background: #ff5c7a; color: #fff; }
+#dock { width: var(--dock-width); flex: 0 0 var(--dock-width); min-width: 0; padding: 14px; background: linear-gradient(180deg, #241b33, #1a1426); display: flex; flex-direction: column; gap: 8px; overflow-y: auto; overflow-x: hidden; transition: width .28s ease, flex-basis .28s ease, padding-left .28s ease, padding-right .28s ease, opacity .18s ease; }
+#dock.hidden { width: 0; flex-basis: 0; padding-left: 0; padding-right: 0; opacity: 0; pointer-events: none; visibility: hidden; transition: width .28s ease, flex-basis .28s ease, padding-left .28s ease, padding-right .28s ease, opacity .18s ease, visibility 0s .28s; }
+#dock > * { min-width: calc(var(--dock-width) - 28px); }
+body.mini #dock > * { min-width: 0; }
+body.no-anim #dock, body.no-anim #dock.hidden { transition: none; }
+@media (prefers-reduced-motion: reduce) { #dock, #dock.hidden { transition: none; } }
+#presence { position: relative; border-radius: 16px; overflow: hidden; background: radial-gradient(circle at 50% 30%, #4a2b3d, #241b33 75%); cursor: pointer; aspect-ratio: 1 / 0.62; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+#aura { width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #ffd3dd, #ff5c7a 55%, #8a2b45 100%); box-shadow: 0 0 42px rgba(255,92,122,.55); animation: breathe 3.2s ease-in-out infinite; transition: opacity .4s; }
+#presence[data-state="thinking"] #aura { background: radial-gradient(circle at 38% 35%, #e3d7ff, #9a7bff 55%, #4a3577 100%); box-shadow: 0 0 42px rgba(154,123,255,.55); animation-duration: 1.5s; }
+#presence[data-state="working"] #aura { animation-duration: 1s; }
+#presence[data-state="talking"] #aura { animation-duration: 1.8s; }
+#presence[data-state="waiting"] #aura { background: radial-gradient(circle at 38% 35%, #ffe9c4, #ffb84d 55%, #8a5a1d 100%); box-shadow: 0 0 42px rgba(255,184,77,.55); }
+#presence[data-state="sleeping"] #aura { opacity: .35; animation-duration: 5.5s; }
+@keyframes breathe { 50% { transform: scale(1.09); } }
+#zzz { position: absolute; top: 12px; right: 16px; font-size: 26px; color: #cfc0e8; }
+#waiting { position: absolute; top: 10px; right: 12px; font-size: 30px; animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { #waiting, #aura { animation: none; } }
+body.no-anim #waiting, body.no-anim #aura { animation: none; }
+#name { margin: 4px 0 0; font-size: 22px; }
+#statusline { margin: 0; font-size: 15px; }
+#moodline { margin: 0; color: #e8c9d4; font-style: italic; }
+#source, #soulmini, #lastentry { margin: 0; }
+#limits { background: #211a2e; border: 1px solid #3a2d52; border-radius: 10px; padding: 8px 10px; }
+.limitrow { display: flex; justify-content: space-between; font-size: 13px; }
+#limitpct { font-weight: 700; color: #ffb3c2; }
+.limitbar { height: 6px; background: #342a4a; border-radius: 3px; margin: 6px 0; overflow: hidden; }
+#limitfill { height: 100%; background: #7be0c3; border-radius: 3px; transition: width .5s; }
+#limitfill.warn { background: #ffb84d; }
+#limitfill.crit { background: #ff5c7a; }
+#limitmeta { margin: 0; }
+#soulbtn { background: #ff5c7a; border-color: #ff5c7a; color: #fff; font-size: 16px; font-weight: 600; padding: 10px; }
+#soulbtn:hover { background: #ff708c; }
+.btngrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#aboutline { margin-top: auto; }
+.panel { position: fixed; top: 0; right: 0; width: min(460px, 94vw); height: 100vh; overflow-y: auto; background: #201831; border-left: 1px solid #4a3a66; padding: 20px; z-index: 10; box-shadow: -12px 0 32px rgba(0,0,0,.45); }
+.panelclose { float: right; }
+.panel label { display: block; margin: 10px 0; font-size: 13px; color: #e8c9d4; }
+.panel label.check { display: flex; gap: 8px; align-items: center; color: #f2ecf7; }
+.panel input[type="text"], .panel input:not([type]), .panel textarea {
+  width: 100%; margin-top: 4px; background: #17131f; color: #f2ecf7;
+  border: 1px solid #4a3a66; border-radius: 8px; padding: 8px; font: inherit; }
+.panel input[type="range"] { width: 100%; accent-color: #ff5c7a; }
+.panel input[type="checkbox"] { accent-color: #ff5c7a; width: 17px; height: 17px; }
+#chapters li { margin: 6px 0; color: #b8a9c9; }
+#chapters li.current { color: #fff; font-weight: 600; }
+#chapters li.done { color: #e8c9d4; }
+#journal { list-style: none; padding: 0; font-size: 13px; }
+#journal li { padding: 6px 0; border-bottom: 1px solid #342a4a; }
+#journal time { color: #b8a9c9; margin-right: 8px; }
+#entryform { display: flex; gap: 8px; margin-top: 12px; }
+#entrytext { flex: 1; background: #17131f; color: #f2ecf7; border: 1px solid #4a3a66; border-radius: 8px; padding: 8px; }
+.keys { list-style: none; padding: 0; line-height: 2; }
+kbd { background: #2e2440; border: 1px solid #4a3a66; border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; font-family: monospace; font-size: 12px; }
+code { color: #ffb3c2; }
+#toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #2e2440; border: 1px solid #ff5c7a; color: #fff; border-radius: 10px; padding: 10px 16px; z-index: 20; box-shadow: 0 8px 28px rgba(0,0,0,.5); max-width: 90vw; }
+#titlebar { height: 42px; display: flex; align-items: center; gap: 12px; padding: 0 6px 0 14px; background: #211a2e; border-bottom: 1px solid #3a2d52; -webkit-app-region: drag; user-select: none; }
+#apptitle { font-weight: 700; color: #ffb3c2; white-space: nowrap; }
+#titlehint { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#netstate { color: #ffb84d; white-space: nowrap; }
+#wincontrols { display: flex; gap: 4px; -webkit-app-region: no-drag; }
+#wincontrols button { min-width: 42px; min-height: 32px; padding: 2px 8px; font-size: 15px; }
+#winclose:hover { background: #8a2b45; }
+#zoombox { display: inline-flex; gap: 2px; align-items: center; }
+#zoomlabel { min-width: 58px; color: #ffb3c2; font-weight: 600; }
+/* Міні-вікно: тільки присутність */
+body.mini #official, body.mini #dockhandle, body.mini #titlehint, body.mini .btngrid, body.mini #aboutline { display: none; }
+body.mini #app { height: calc(100vh - 42px); }
+body.mini #dock, body.mini #dock.hidden { width: 100%; flex: 1; padding: 14px; opacity: 1; pointer-events: auto; visibility: visible; }
+body.mini #name { font-size: 18px; }
+#surfacetabs { display: inline-flex; gap: 2px; background: #17131f; border: 1px solid #4a3a66; border-radius: 9px; padding: 2px; }
+#surfacetabs .tab { border: none; background: transparent; color: #b8a9c9; font-weight: 600; }
+#surfacetabs .tab.active { background: #ff5c7a; color: #fff; }
+#transferbtn { border-color: #ff5c7a; color: #ffb3c2; font-weight: 600; white-space: nowrap; }
+#transferbtn:hover { background: #ff5c7a; color: #fff; }
+#rabbit { flex: 1; width: 100%; min-height: 0; }
+#accountbar[hidden], #museviews[hidden] { display: none !important; }
+webview[hidden] { display: none !important; }
+@media (max-width: 1100px) { #domainhint { display: none; } }
+#recbtn { white-space: nowrap; }
+#recbtn.recording { background: #c62828; color: #fff; border-color: #ff8a80; animation: recpulse 1.2s infinite; }
+@keyframes recpulse { 50% { opacity: .65; } }
+#rabbitgallery { margin-top: 14px; border-top: 1px solid #4a3a66; padding-top: 10px; }
+.galleryhead { display: flex; justify-content: space-between; align-items: center; }
+.galleryhead h3 { margin: 0; font-size: 14px; }
+#gallerygrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+#gallerygrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1px solid #4a3a66; }
+
+#dash2{border-top:1px solid #ffffff22;margin-top:10px;padding-top:6px;text-align:left}#dash2 h3{margin:12px 0 6px;font-size:14px}.dashgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px}.dashgrid div{background:#ffffff10;border-radius:8px;padding:6px}#taskform{display:flex;gap:6px}#tasktext{flex:1;min-width:0}#tasklist,#filelist{list-style:none;padding:0;margin:6px 0;font-size:12px}#tasklist li{display:flex;gap:6px;align-items:center;padding:4px 0}#tasklist .done{text-decoration:line-through;opacity:.55}#tasklist span{flex:1;word-break:break-word}#filelist li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 0}
+
+/* Poruch 2.1 */
+#docktabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:sticky;top:-14px;background:#241b33;padding:8px 0;z-index:2}
+.dtab{position:relative;font-size:17px;padding:6px 2px}
+.dtab.active{background:#ff5c7a;border-color:#ff5c7a;color:#fff}
+#notifybadge{position:absolute;top:2px;right:4px;background:#ffb84d;color:#17131f;border-radius:9px;font-size:10px;font-weight:700;padding:0 5px}
+.tabpage h3{margin:12px 0 6px;font-size:14px}
+#dicttext{width:100%;margin-top:6px;background:#17131f;color:#f2ecf7;border:1px solid #4a3a66;border-radius:8px;padding:8px;font:inherit;font-size:13px;resize:vertical}
+#dictlang{background:#2e2440;color:#f2ecf7;border:1px solid #4a3a66;border-radius:8px;padding:6px}
+#dictbtn.recording{background:#c62828;color:#fff;animation:recpulse 1.2s infinite}
+#wyzeshot{width:100%;border-radius:10px;border:1px solid #4a3a66;margin-bottom:6px}
+#dropzone{border:2px dashed #4a3a66;border-radius:12px;padding:18px 10px;text-align:center;color:#e8c9d4}
+#dropzone.over{border-color:#ff5c7a;background:#ff5c7a22}
+#notifylist{list-style:none;padding:0;margin:6px 0;font-size:12px}
+#notifylist li{padding:7px 8px;border:1px solid #342a4a;border-radius:8px;margin-bottom:5px;background:#ffffff08}
+#notifylist li.unread{border-color:#ffb84d}
+#notifylist time{color:#b8a9c9;display:block;font-size:11px}
+body.compact #presence{aspect-ratio:1/0.34}body.compact #aura{width:52px;height:52px}
+body.compact #moodline,body.compact #soulmini,body.compact #lastentry{display:none}
+
+
+/* Poruch 2.2: вкладки акаунтів Muse */
+#accountbar{display:flex;gap:6px;align-items:center;padding:5px 10px;background:#1c1529;border-bottom:1px solid #3a2d52;font-size:13px}
+#accounttabs{display:inline-flex;gap:4px;flex-wrap:wrap}
+.acctab{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:2px 6px 2px 12px;border-radius:9px;background:#2e2440;border:1px solid #4a3a66;color:#b8a9c9;font-weight:600;cursor:pointer}
+.acctab:hover{background:#3d2f56}
+.acctab.active{background:#ff5c7a;border-color:#ff5c7a;color:#fff}
+.acctab .accclose{border:none;background:transparent;color:inherit;min-height:0;padding:0 4px;font-size:13px;line-height:1;opacity:.75}
+.acctab .accclose:hover{opacity:1;background:transparent;outline:none}
+.acctab input{width:110px;background:#17131f;color:#f2ecf7;border:1px solid #ff5c7a;border-radius:6px;padding:2px 6px;font:inherit}
+#accountadd{min-height:30px;min-width:34px;padding:2px 8px;font-size:16px;font-weight:700}
+#accountadd:disabled{opacity:.35;cursor:default}
+#accounthint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px){#accounthint{display:none}}
+/* Прихована вкладка лишається повнорозмірною (visibility), інакше webview
+   0x0 і чат у фоні не довантажується — автоназва й логін не працюють. */
+#museviews{flex:1;position:relative;min-height:0;background:#fcfcfc}
+#museviews webview{position:absolute;inset:0;width:100%;height:100%}
+#museviews webview[hidden]{display:block !important;visibility:hidden;pointer-events:none}
+
+/* Poruch 2.3 */
+#docktabs{grid-template-columns:repeat(3,1fr)}
+.dtab{font-size:13px;font-weight:600}
+.acctab{position:relative;user-select:none}
+.acctab.main-tab{background:linear-gradient(180deg,#8a6a1d,#5c4712);border-color:#ffd54d;color:#ffe9a8;box-shadow:0 0 0 1px #ffd54d66,0 0 12px #ffd54d33}
+.acctab.main-tab.active{background:linear-gradient(180deg,#d4a017,#8a6a1d);color:#fff8e1}
+.acctab .mainstar{color:#ffd54d}
+.acctab.dragging{opacity:.45}
+.acctab.dragover{outline:2px dashed #ffd54d;outline-offset:1px}
+.accbadge{background:#ffb84d;color:#17131f;border-radius:9px;font-size:11px;font-weight:800;padding:0 6px;cursor:pointer;animation:pulse 1.6s infinite}
+#tabmenu{position:fixed;z-index:30;background:#241b33;border:1px solid #ffd54d;border-radius:10px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.55);min-width:190px}
+#tabmenu button{display:block;width:100%;text-align:left;border:none;background:transparent;min-height:32px}
+#tabmenu button:hover{background:#3d2f56}
+#applist{list-style:none;padding:0;margin:6px 0}
+#applist li{display:flex;gap:6px;align-items:center;padding:6px;border:1px solid #342a4a;border-radius:9px;margin-bottom:5px;background:#ffffff08}
+#applist .appname{flex:1;word-break:break-word}
+#appform{display:flex;gap:6px}
+#appicon{width:52px;text-align:center}
+#appname{flex:1;min-width:0}
+#appform input,#tasktext{background:#17131f;color:#f2ecf7;border:1px solid #4a3a66;border-radius:8px;padding:8px;font:inherit}
+#appview{width:100%;height:420px;border:1px solid #4a3a66;border-radius:10px;background:#17131f}
+.langsel{background:#2e2440;color:#f2ecf7;border:1px solid #4a3a66;border-radius:8px;padding:6px;margin-left:6px}
+.langrow{display:block;margin:8px 0;font-size:13px}
+.backhome{margin-bottom:6px}
+#notifybadge{position:static;margin-left:4px}
+
+#appform{flex-wrap:wrap}
+#apptz,#tzeditortext{width:100%;box-sizing:border-box;background:#17131f;color:#f2ecf7;border:1px solid #4a3a66;border-radius:8px;padding:8px;font:inherit;resize:vertical}
+#tzeditor{margin:10px 0;padding:10px;border:1px solid #6b5320;border-radius:10px;background:#ffd54d12}
+#applist li{flex-wrap:wrap}
+#applist .appname{flex:1 1 100%}
+
+
+/* Poruch 2.4: рейка 48px, панель у розкладці поруч із чатом, аватарні вкладки, віджет, Ctrl+K.
+   Золото — єдиний акцент вкладок і рейки. */
+#rail{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:6px;width:48px;flex:0 0 48px;padding:8px 0;background:#1c1529;border-left:1px solid #3a2d52;z-index:7}
+#railspacer{flex:1}
+.railbtn{width:38px;height:38px;min-height:38px;padding:0;font-size:18px;border-radius:10px;background:transparent;border:1px solid transparent}
+.railbtn:hover{background:#2e2440}
+.railbtn.active{background:#5c4712;border-color:#ffd54d;color:#ffe9a8;box-shadow:0 0 10px #ffd54d33}
+body.mini #rail{display:none}
+#app{position:relative}
+/* 2.4.8: панель — частина flex-розкладки, не overlay. Відкрита панель
+   стискає чат (#official flex:1) вліво, перекриття тексту нема;
+   згорнута (width:0) віддає чату весь простір до рейки.
+   Анімація ширини — transition у базовому правилі #dock. */
+#dock{position:relative;flex:0 0 var(--dock-width);border-left:1px solid #4a3a66}
+#dock.hidden{flex-basis:0;border-left:none}
+body.mini #dock{position:static;box-shadow:none}
+#dockhandle{position:relative;flex:0 0 16px}
+#dock:not(.hidden) ~ #rail{border-left-color:#ffd54d66}
+/* аватарні вкладки: ініціал + ім'я тільки в активної, бейдж — тільки цифра */
+.acctab{padding:2px 8px 2px 3px;border-radius:999px;gap:6px}
+.accavatar{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#4a3a66;color:#f2ecf7;font-size:13px;font-weight:800;flex:0 0 26px}
+.acctab.main-tab .accavatar{background:linear-gradient(180deg,#d4a017,#8a6a1d);color:#fff8e1}
+.acctab.active{background:#2e2440;border-color:#ffd54d;color:#fff;box-shadow:0 0 0 1px #ffd54d88}
+.acctab.main-tab.active{background:linear-gradient(180deg,#8a6a1d,#5c4712);color:#fff8e1}
+.accbadge{background:#ffd54d;color:#17131f;border:none;border-radius:999px;min-width:20px;height:20px;padding:0 5px;font-size:11px;font-weight:800;cursor:pointer;animation:pulse 1.6s infinite}
+.dtab.active{background:#5c4712;border-color:#ffd54d;color:#ffe9a8}
+/* живий віджет у кутку чату */
+#livewidget{position:absolute;left:12px;bottom:12px;z-index:5;display:flex;gap:10px;align-items:flex-end;background:rgba(23,19,31,.88);border:1px solid #4a3a66;border-radius:14px;padding:8px;cursor:pointer;max-width:300px;backdrop-filter:blur(4px)}
+#liveanim{width:92px;height:92px;object-fit:contain;border-radius:10px;background:#fff;flex:0 0 92px}
+#liveinfo{min-width:130px}
+#livename{font-weight:700;font-size:14px}
+#livelevel{color:#ffd54d;font-size:12px;font-weight:700;margin:2px 0}
+#livebar{height:6px;background:#342a4a;border-radius:3px;overflow:hidden;margin-bottom:6px}
+#livefill{height:100%;background:#ffd54d;width:0;transition:width .5s}
+#livetasks{list-style:none;margin:0;padding:0;font-size:11px;color:#e8c9d4}
+#livetasks li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+#livetasks b{color:#ffd54d}
+#livewidget.collapsed #liveinfo{display:none}
+#livewidget.collapsed #liveanim{width:56px;height:56px;flex-basis:56px}
+body.mini #livewidget{display:none}
+/* Ctrl+K */
+#palette{position:fixed;top:70px;left:50%;transform:translateX(-50%);width:min(520px,92vw);z-index:40;background:#241b33;border:1px solid #ffd54d;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6);padding:10px}
+#paletteinput{width:100%;background:#17131f;color:#f2ecf7;border:1px solid #4a3a66;border-radius:9px;padding:10px;font:inherit;font-size:15px}
+#palettelist{list-style:none;margin:8px 0 0;padding:0;max-height:320px;overflow-y:auto}
+#palettelist li{padding:9px 10px;border-radius:9px;cursor:pointer;font-size:14px}
+#palettelist li.sel,#palettelist li:hover{background:#3d2f56}
+#palettelist .kind{color:#b8a9c9;font-size:11px;margin-left:8px}
+/* 2.4.1: права панель — тільки жива Zero Two, рівень, задачі */
+#dock>*{display:none!important}
+#dock>#livewidget{display:flex!important}
+body.app-open #dock>#dash2{display:block!important}
+body.app-open #dash2>*{display:none!important}
+body.app-open #dash2>#page-apps{display:block!important}
+body.app-open #page-apps>*{display:none!important}
+body.app-open #page-apps>#appviewwrap{display:block!important}
+#livewidget{position:relative;left:auto;bottom:auto;flex-direction:column;align-items:stretch;max-width:none;width:100%;cursor:default;background:transparent;border:none;backdrop-filter:none;padding:4px}
+#liveanim{width:100%;height:auto;aspect-ratio:1;flex:none;cursor:pointer}
+#liveinfo{min-width:0;text-align:center}
+#livename{font-size:20px}
+#livelevel{font-size:15px}
+#livebar{height:10px;margin:8px 0 14px}
+#livetaskhead{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cbb8d8;margin-bottom:8px}
+#livetasks{font-size:14px;text-align:left;display:flex;flex-direction:column;gap:8px}
+#livetasks li{white-space:normal;max-width:none}
+.livetask{width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:#2e2440;border:1px solid #4a3a66;color:#f3e9f5;cursor:pointer;line-height:1.35}
+.livetask:hover{border-color:#ffd54d;background:#3a2d52}
+.livetask:disabled{opacity:.55;cursor:wait}
+.livetask b{color:#ffd54d;white-space:nowrap}
+#livefloat{position:absolute;top:38%;left:50%;transform:translate(-50%,0);font-size:26px;font-weight:800;color:#ffd54d;text-shadow:0 2px 14px #000;opacity:0;pointer-events:none;white-space:nowrap}
+#livefloat.show{animation:livefloat 1.6s ease-out}
+@keyframes livefloat{0%{opacity:0;transform:translate(-50%,14px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-46px)}}
+#livelevelup{font-size:22px;font-weight:800;color:#ffd54d;text-align:center;margin-top:10px;text-shadow:0 0 18px #ffd54d88}
+body.mini #livewidget{display:none!important}
+
+/* 2.4.2: справжні аватари команди у вкладках */
+.accavatar{overflow:hidden;padding:0}
+.accavatarimg{width:26px;height:26px;border-radius:50%;object-fit:cover;display:block}
+
+/* 2.4.6: Rabbit — інше середовище. Права панель персонажа там повністю
+   зникає і неактивна (аватар/XP не працюють), Rabbit на весь екран. */
+body.rabbit-active #dock,body.rabbit-active #rail,body.rabbit-active #dockhandle{display:none!important;pointer-events:none!important}
+body.rabbit-active #official{flex:1 1 auto;width:auto}

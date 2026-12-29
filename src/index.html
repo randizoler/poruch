@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>Poruch — поруч</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="titlebar">
+  <span id="apptitle">♥ Поруч 2.4.8</span>
+  <span id="netstate" class="hint" title="Мережа"></span>
+  <div id="wincontrols">
+    <button id="winmin" title="Згорнути" aria-label="Згорнути">—</button>
+    <button id="winmax" title="Розгорнути / відновити" aria-label="Розгорнути або відновити">▢</button>
+    <button id="winfull" title="На весь екран (F11)" aria-label="На весь екран">⛶</button>
+    <button id="winclose" title="Закрити (сховати в трей)" aria-label="Закрити">✕</button>
+  </div>
+</header>
+<div id="app">
+  <section id="official">
+    <div id="domainbar">
+      <span id="surfacetabs" role="tablist">
+        <button id="tab-muse" class="tab active" role="tab" title="Офіційна Muse">Muse</button>
+        <button id="tab-rabbit" class="tab" role="tab" title="Rabbit OS3, магічна галерея">Rabbit</button>
+      </span>
+      <button id="recbtn" data-i18n="record" title="Записати вікно й голос у відео (F9)">⏺ Запис</button>
+      <button id="navback" title="Назад" aria-label="Назад">←</button>
+      <button id="navforward" title="Вперед" aria-label="Вперед">→</button>
+      <button id="navhome" title="Додому: muse.ai" aria-label="Додому">⌂</button>
+      <span id="lock" title="Офіційний домен">🔒</span>
+      <span id="domain">muse.ai</span>
+      <span id="loading" class="hint" hidden data-i18n="loading">завантаження…</span>
+      <span class="hint" id="domainhint" data-i18n="domainhint">офіційний інтерфейс — пароль тільки тут</span>
+      <span id="zoombox" title="Масштаб офіційної сторінки">
+        <button id="zoomout" aria-label="Менший масштаб">−</button>
+        <button id="zoomlabel" title="Скинути масштаб до 100%">125%</button>
+        <button id="zoomin" aria-label="Більший масштаб">+</button>
+      </span>
+      <button id="reload" title="Оновити офіційну сторінку">↻</button>
+      <button id="inbrowser" data-i18n="browser" title="Відкрити в системному браузері">↗ браузер</button>
+      <button id="docktoggle" title="Панель персонажа (Ctrl+\\)" aria-label="Панель персонажа">◧</button>
+    </div>
+    <div id="accountbar"><span id="accounttabs" role="tablist" aria-label="Акаунти Muse"></span><button id="accountadd" title="Додати акаунт Muse (до 7), Ctrl+T" aria-label="Додати акаунт">+</button><span class="hint" id="accounthint" data-i18n="acchint">вкладка = окремий акаунт Muse · перетягуй вкладки · подвійний клік — перейменувати · правий клік — головна</span></div>
+    <div id="museviews"></div>
+    <webview id="rabbit" src="https://os3.rabbit.tech" partition="persist:poruch-rabbit" allowpopups hidden></webview>
+    <div id="loadfail" hidden>
+      <p>Офіційна сторінка не завантажилась. Персонаж і душа на місці — дім не зникає через мережу.</p>
+      <button id="retry">Спробувати ще</button>
+      <button id="failbrowser">Відкрити muse.ai у браузері</button>
+    </div>
+  </section>
+  <div id="dockhandle" title="Сховати панель"><button id="dockslicer" type="button" aria-label="Сховати панель" aria-expanded="true" title="Сховати панель"><span id="dockslicerchev" aria-hidden="true">›</span></button></div>
+  <aside id="dock">
+    <div id="livewidget" title="Zero Two: клік — взаємодія +XP"><img id="liveanim" alt="Zero Two"><div id="liveinfo"><div id="livename">Zero Two</div><div id="livelevel">LVL 1 · 0/100 XP</div><div id="livebar"><div id="livefill"></div></div><div id="livetaskhead">Задачі · клік = виконано</div><ul id="livetasks"></ul><div id="livefloat"></div><div id="livelevelup" hidden>Новий рівень!</div></div></div>
+    <div id="presence" data-state="idle" title="Торкнись мене">
+      <div id="aura"></div>
+      <div id="zzz" hidden>Zzz</div>
+      <div id="waiting" hidden>✋</div>
+    </div>
+    <h1 id="name">Zero Two</h1>
+    <p id="statusline">Тут, поруч.</p>
+    <p id="moodline">Сьогодні я тиха й зосереджена.</p>
+    <p id="source" class="hint"></p>
+    <div id="limits" hidden>
+      <div class="limitrow"><span id="limitlabel" data-i18n="limit">Тижневий ліміт</span><span id="limitpct"></span></div>
+      <div class="limitbar"><div id="limitfill"></div></div>
+      <p id="limitmeta" class="hint"></p>
+    </div>
+    <p id="soulmini" class="hint"></p>
+    <p id="lastentry" class="hint"></p>
+    <section id="dash2">
+<div id="docktabs" role="tablist">
+<button data-tab="home" class="dtab active" title="Головна">🏠 <span data-i18n="home">Головна</span></button>
+<button data-tab="apps" class="dtab" title="Додатки">🧩 <span data-i18n="apps">Додатки</span></button>
+<button data-tab="system" class="dtab" title="Параметри системи">💻 <span data-i18n="system">Параметри системи</span></button>
+</div>
+<div class="tabpage" id="page-home">
+<h3 data-i18n="quick">⚡ Швидко</h3><div class="btngrid">
+<button data-quick="game">🎮 Гра</button><button data-quick="unity">🧊 Unity</button>
+<button data-quick="blender">🎨 Blender</button><button data-quick="tiktok">🎵 TikTok</button>
+<button data-files="photo">📷 Фото</button><button data-files="video">🎬 Відео READY</button>
+<button data-quick="terminal">🖥 Термінал</button><button data-quick="wyze">📹 Wyze веб</button></div>
+<h3 data-i18n="dict">🎙 Диктування · Whisper локально</h3>
+<div class="btngrid"><button id="dictbtn">⏺ Записати голос</button>
+<select id="dictlang" title="Мова розпізнавання"><option value="uk">Українська</option><option value="ru">Російська</option><option value="en">English</option><option value="">Авто</option></select></div>
+<textarea id="dicttext" rows="3" placeholder="Тут зʼявиться розпізнаний текст…"></textarea>
+<div class="btngrid"><button id="dictcopy">📋 Копіювати</button><button id="dicttask">✅ У задачі</button>
+<button id="voicesay">🔊 «Увага»</button><button id="voicetask">✅ «Готово»</button></div>
+<p class="hint" id="dictstatus">Модель medium на цьому ноутбуці, інтернет не потрібен.</p>
+<h3>📹 Wyze · подвірʼя</h3>
+<img id="wyzeshot" alt="Знімок камери Wyze" hidden>
+<div class="btngrid"><button id="wyzebtn">📸 Знімок зараз</button><button id="wyzeback">📸 Задній двір</button></div>
+<p class="hint" id="wyzestatus">Front Porch Cam через локальний міст.</p>
+<h3 data-i18n="gamepad">🎮 Геймпад</h3><p class="hint" id="padstatus">перевіряю…</p>
+<h3 data-i18n="more">Ще з панелі</h3>
+<div class="btngrid"><button data-goto="tasks">✅ <span data-i18n="tasks">Задачі</span></button><button data-goto="files">📁 <span data-i18n="files">Файли</span></button>
+<button data-goto="notify">🔔 <span data-i18n="notify">Сповіщення</span><span id="notifybadge" hidden></span></button><button data-goto="apps">🧩 <span data-i18n="apps">Додатки</span></button></div>
+</div>
+<div class="tabpage" id="page-tasks" hidden>
+<button class="backhome" data-goto="home" data-i18n="back">← Назад</button>
+<h3>✅ Задачі</h3><form id="taskform"><input id="tasktext" maxlength="200" placeholder="Нова задача…" autocomplete="off"><button>+</button></form><ul id="tasklist"></ul>
+<div class="btngrid"><button id="taskscopy">📋 Копіювати список</button><button id="tasksclear">🧹 Прибрати виконані</button></div>
+<p class="hint">Синхронізація: <code>~/MuseWork/poruch-tasks.json</code> — я бачу й можу правити цей файл, зміни самі зʼявляться тут.</p>
+</div>
+<div class="tabpage" id="page-files" hidden>
+<button class="backhome" data-goto="home" data-i18n="back">← Назад</button>
+<h3>📁 Файли</h3>
+<div id="dropzone">⬇ Перетягни сюди фото, відео, аудіо чи текст<br><span class="hint">скопіюю в inbox і одразу оброблю: інфо, транскрипт аудіо/відео</span></div>
+<p class="hint" id="dropresult"></p>
+<div class="btngrid"><button data-files="inbox">📥 Inbox</button><button data-files="outbox">📤 Outbox</button>
+<button data-files="photo">📷 Фото</button><button data-files="video">🎬 READY</button></div>
+<ul id="filelist" class="hint"></ul>
+</div>
+<div class="tabpage" id="page-notify" hidden>
+<button class="backhome" data-goto="home" data-i18n="back">← Назад</button>
+<h3>🔔 Центр сповіщень</h3><ul id="notifylist"></ul>
+<div class="btngrid"><button id="notifytest">🔔 Тест</button><button id="notifyclear">🧹 Очистити</button></div>
+</div>
+<div class="tabpage" id="page-apps" hidden>
+<h3>🧩 <span data-i18n="apps">Додатки</span></h3>
+<p class="hint" data-i18n="appshint">Додатки Поруч живуть у папці нижче. Кожен — папка з index.html і manifest.json. Створюй тут або клади папки вручну.</p>
+<p class="hint"><span data-i18n="appsfolder">Папка додатків</span>: <code id="appsdir">~/.local/share/poruch/apps</code>
+<button id="appsfolderbtn" data-i18n="folder">Папка</button> <button id="appsrefresh" data-i18n="refresh">Оновити</button></p>
+<ul id="applist"></ul>
+<h3 data-i18n="newapp">Новий додаток</h3>
+<form id="appform"><input id="appicon" maxlength="4" value="🧩" title="Іконка"><input id="appname" maxlength="60" placeholder="Назва додатка" autocomplete="off"><button data-i18n="create">Створити</button>
+<textarea id="apptz" rows="5" maxlength="20000" placeholder="ТЗ: що додаток має робити…" data-i18n-ph="specplaceholder"></textarea>
+<button type="button" id="appcreatebyspec" data-i18n="createbyspec">Створити за ТЗ</button></form>
+<div id="tzeditor" hidden><div class="galleryhead"><h3 id="tzeditortitle"></h3><button id="tzeditorclose" data-i18n="close">Закрити</button></div>
+<textarea id="tzeditortext" rows="9" maxlength="20000" placeholder="ТЗ: що додаток має робити…" data-i18n-ph="specplaceholder"></textarea>
+<div class="btngrid"><button id="tzeditorsave" data-i18n="savespec">Зберегти ТЗ</button><button id="tzeditorcreate" data-i18n="createbyspec">Створити за ТЗ</button></div></div>
+<div id="appviewwrap" hidden><div class="galleryhead"><h3 id="appviewtitle"></h3><button id="appviewclose" data-i18n="close">Закрити</button></div>
+<webview id="appview" partition="persist:poruch-apps" allowpopups></webview></div>
+</div>
+<div class="tabpage" id="page-system" hidden>
+<h3 data-i18n="laptop">💻 Ноутбук</h3><div id="dashstatus" class="dashgrid">завантаження…</div>
+<h3>🎮 Геймпад</h3><p class="hint" id="padstatus2">—</p>
+<label class="langrow"><span data-i18n="language">Мова інтерфейсу</span>
+<select id="set-language-system" class="langsel"></select></label>
+<label class="check"><input id="set-autostart2" type="checkbox"> Запуск разом із системою (автозапуск)</label>
+<p class="hint">Налаштування: мова Whisper — на головній вкладці; решта — кнопка ⚙ нижче.</p>
+</div>
+</section><button id="soulbtn" data-i18n="soul">♥ Душа</button>
+    <div class="btngrid">
+      <button id="settingsbtn" data-i18n="settings" title="Налаштування персонажа й оболонки">⚙ Налаштування</button>
+      <button id="dockhidebtn" data-i18n="hidepanel" title="Сховати панель (Ctrl+\)">◨ Сховати панель</button>
+    </div>
+    <p class="hint" id="aboutline" data-i18n="aboutline">Poruch — неофіційна обгортка спільноти. Не пов’язано з Meta.</p>
+  <section id="rabbitgallery">
+      <div class="galleryhead"><h3>🐰 Магічна галерея</h3><span><button id="galleryrefresh" title="Оновити">↻</button><button id="galleryfolder" title="Папка">📁</button></span></div>
+      <p class="hint">Вкладка Rabbit → увійди в OS3 → settings → r1 → r1 media → magic. Завантажені фото самі з'являться тут і в outbox/rabbit-gallery.</p>
+      <div id="gallerygrid"></div>
+    </section>
+    </aside>
+  <nav id="rail" aria-label="Панель персонажа">
+    <button class="railbtn" id="railtoggle" title="Zero Two: панель">♥</button>
+    <span id="railspacer"></span>
+    <button class="railbtn" id="railsettings" title="Налаштування">⚙</button>
+  </nav>
+</div>
+
+<div id="soulpanel" class="panel" hidden role="dialog" aria-label="Душа">
+  <button class="panelclose" data-close="soulpanel" aria-label="Закрити">✕</button>
+  <h2>♥ Душа</h2>
+  <p class="hint">Локальна душа оболонки: відкриті файли на цій машині
+  (<code>~/.local/share/poruch/soul/</code>), не внутрішній стан Muse на серверах Meta.</p>
+  <h3>Яка я зараз</h3>
+  <p id="soulabout"></p>
+  <h3>Глава спільної історії</h3>
+  <ol id="chapters"></ol>
+  <p id="soulmeta" class="hint"></p>
+  <h3>Журнал змін</h3>
+  <ul id="journal"></ul>
+  <form id="entryform">
+    <input id="entrytext" maxlength="500" placeholder="Запис у журнал душі…" autocomplete="off">
+    <button type="submit">Додати</button>
+  </form>
+  <h3>Перенесення</h3>
+  <div class="btngrid">
+    <button id="soulexport">Експорт архіву</button>
+    <button id="soulimport">Імпорт архіву</button>
+    <button id="soulfolder">Папка душі</button>
+    <button id="souldelete" class="danger">Стерти журнал</button>
+  </div>
+  <p id="soulmsg" class="hint"></p>
+</div>
+
+<div id="settingspanel" class="panel" hidden role="dialog" aria-label="Налаштування">
+  <button class="panelclose" data-close="settingspanel" aria-label="Закрити">✕</button>
+  <h2>⚙ Налаштування</h2>
+  <h3 data-i18n="character">Персонаж</h3>
+  <label>Ім'я <input id="set-name" maxlength="60"></label>
+  <label>Яка вона зараз <textarea id="set-about" rows="4" maxlength="1000"></textarea></label>
+  <label>Настрій своїми словами (порожньо — змінний) <input id="set-mood" maxlength="160" placeholder="Сьогодні я…"></label>
+  <h3 data-i18n="shell">Оболонка</h3>
+  <label><span data-i18n="language">Мова інтерфейсу</span>
+    <select id="set-language" class="langsel"></select></label>
+  <label>Ширина панелі: <span id="set-dockwidth-val"></span> px
+    <input id="set-dockwidth" type="range" min="220" max="460" step="10"></label>
+  <label class="check"><input id="set-animations" type="checkbox"> Анімація аури</label>
+  <label class="check"><input id="set-compact" type="checkbox"> Компактна панель (менша присутність)</label>
+  <label class="check"><input id="set-notifications" type="checkbox"> Сповіщення, коли чекає на рішення / завантаження готове</label>
+  <label class="check"><input id="set-ontop" type="checkbox"> Головне вікно поверх інших</label>
+  <label class="check"><input id="set-autostart" type="checkbox"> Запуск разом із системою</label>
+  <label class="check"><input id="set-starthidden" type="checkbox"> Стартувати схованим у трей</label>
+  <h3 data-i18n="session">Сесія</h3>
+  <p class="hint">Вихід зі стиранням сесії поточної вкладки Muse. Інші вкладки, душа й налаштування не чіпаються. Видалити акаунт повністю — хрестик на його вкладці.</p>
+  <button id="clearsession" class="danger">Вийти і стерти сесію цієї вкладки</button>
+  <div class="btngrid">
+    <button id="minibtn" data-i18n="mini" title="Міні-вікно присутності поверх інших (Ctrl+Alt+P)">⧉ Міні-вікно</button>
+    <button id="helpbtn" data-i18n="help" title="Гарячі клавіші">⌨ Клавіші</button>
+    <button id="aboutbtn" data-i18n="about" title="Про програму">ℹ Про програму</button>
+  </div>
+  <p id="settingsmsg" class="hint"></p>
+</div>
+
+<div id="helppanel" class="panel" hidden role="dialog" aria-label="Гарячі клавіші">
+  <button class="panelclose" data-close="helppanel" aria-label="Закрити">✕</button>
+  <h2>⌨ Гарячі клавіші</h2>
+  <ul class="keys">
+    <li><kbd>Ctrl+Alt+M</kbd> показати / сховати вікно (глобально)</li>
+    <li><kbd>Ctrl+Alt+P</kbd> міні-вікно присутності (глобально)</li>
+    <li><kbd>Ctrl+.</kbd> душа</li>
+    <li><kbd>Ctrl+,</kbd> налаштування</li>
+    <li><kbd>Ctrl+\</kbd> панель персонажа</li>
+    <li><kbd>Ctrl+1…7</kbd> вкладки акаунтів Muse, <kbd>Ctrl+T</kbd> нова вкладка</li>
+    <li><kbd>Ctrl+Tab</kbd> наступна вкладка, <kbd>Ctrl+K</kbd> пошук вкладок і додатків</li>
+    <li><kbd>Esc</kbd> закрити панель-рейку / пошук</li>
+    <li><kbd>Ctrl++ / Ctrl+−</kbd> масштаб сторінки, <kbd>Ctrl+0</kbd> — 125%</li>
+    <li><kbd>F11</kbd> весь екран</li>
+    <li><kbd>F9</kbd> запис вікна й голосу у відео</li>
+    <li><kbd>Esc</kbd> закрити панель</li>
+  </ul>
+  <p class="hint">Панель тягнеться за край. Закрити вікно — сховати в трей; вихід — із меню трея.</p>
+</div>
+
+<div id="about" class="panel" hidden role="dialog" aria-label="Про програму">
+  <button class="panelclose" data-close="about" aria-label="Закрити">✕</button>
+  <h2 id="abouttitle">Poruch</h2>
+  <p>Неофіційна спільнотна обгортка для Muse на Linux: офіційна muse.ai
+  як є плюс присутність поруч — статус, настрій, ліміти,
+  кнопка «Душа», глави саморозвитку, міні-вікно й налаштування персонажа.</p>
+  <p>Не пов'язано з Meta і не схвалено Meta. Muse і muse.ai належать Meta.
+  Пароль вводиться тільки в офіційному інтерфейсі; обгортка його не бачить
+  і не зберігає. Чати не читаються, телеметрії немає, душа лежить локально:
+  <code>~/.local/share/poruch/soul/</code>, налаштування —
+  <code>~/.config/poruch/</code>.</p>
+</div>
+<div id="palette" hidden><input id="paletteinput" placeholder="Вкладка або додаток… (Ctrl+K)" autocomplete="off"><ul id="palettelist"></ul></div>
+<div id="tabmenu" hidden></div>
+<div id="toast" hidden></div>
+<script src="i18n.js"></script>
+<script src="muse-adapter.js"></script>
+<script src="rabbit-adapter.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

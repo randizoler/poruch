@@ -1,0 +1,50 @@
+{
+  "name": "poruch",
+  "version": "2.4.8",
+  "description": "Poruch — several Muse companions in one Linux app: live animated avatars, levels, tasks and XP. Unofficial community wrapper around muse.ai.",
+  "main": "src/main.js",
+  "author": "randizoler",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux deb AppImage"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "ua.poruch.app",
+    "productName": "Poruch",
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Network",
+      "icon": "assets/icon.png",
+      "synopsis": "Неофіційна обгортка для Muse з живим персонажем",
+      "description": "Poruch відкриває офіційну muse.ai як є і додає поруч панель присутності: статус, настрій і кнопку «Душа» з локальним журналом. Неофіційний проєкт спільноти, не пов'язано з Meta. Пароль вводиться тільки в офіційному інтерфейсі, обгортка його не бачить.",
+      "maintainer": "randizoler"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
+    }
+  },
+  "homepage": "https://github.com/randizoler/poruch"
+}
