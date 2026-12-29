@@ -12,6 +12,14 @@
 Кожен Muse — окрема вкладка зі своїм аватаром, а праворуч завжди поруч живий
 компаньйон: його анімація, рівень, XP і задачі.
 
+![Жива панель компаньйона: Zero Two, рівень, XP і задачі](docs/screenshots/panel-zero-two.png)
+
+*Права панель: жива Zero Two, LVL, XP, прогрес і клікабельні задачі.*
+
+![Вкладки-аватари команди Muse](docs/screenshots/team-tabs.png)
+
+*Вкладки-аватари: декілька Muse в одному додатку.*
+
 ### Головна фішка
 
 - **Декілька Muse в одному додатку.** До 7 профілів Muse вкладками-аватарами,
@@ -95,6 +103,14 @@ MIT. Анімації компаньйонів у `assets/` — приклад �
 **Poruch** (Ukrainian for "beside you") is a Linux app where **several Muse
 companions live in one window**. Each Muse is its own avatar tab, and on the
 right your companion is always beside you: live animation, level, XP and tasks.
+
+![Live companion panel: Zero Two, level, XP and tasks](docs/screenshots/panel-zero-two.png)
+
+*Right panel: live Zero Two, level, XP, progress and clickable tasks.*
+
+![Muse team avatar tabs](docs/screenshots/team-tabs.png)
+
+*Avatar tabs: several Muses in one app.*
 
 ### The main idea
 
